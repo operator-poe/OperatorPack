@@ -1,0 +1,14 @@
+---
+description: ExileCore plugin lifecycle and performance safety
+alwaysApply: true
+---
+
+# ExileCore Plugin Lifecycle
+
+- Treat reload cleanup as a first-class requirement for every feature.
+- Keep plugin-owned cleanup idempotent and call it from `OnPluginDestroyForHotReload`, `OnClose`, and `OnUnload`.
+- Use an AppDomain generation token so stale plugin instances can detect replacement and become inert.
+- Track event subscriptions, background tasks, threads, timers, sockets, watchers, and external controllers with explicit cleanup actions.
+- Avoid cached static plugin instances; pass dependencies or resolve the current instance through a property.
+- Remove stale plugin debug rows from `Core.DebugInformations`, but remember that debug-row removal is only cosmetic unless stale wrappers/coroutines/jobs are also stopped.
+- Prefer a full `Loader.exe` restart before build when ExileCore hot reload keeps duplicate wrappers or CPU usage alive.

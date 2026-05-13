@@ -1,0 +1,66 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "restart-loader-build-dotnet",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "stop-loader-and-build-dotnet",
+        "start-loader"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "stop-loader-and-build-dotnet",
+      "dependsOrder": "parallel",
+      "dependsOn": [
+        "stop-loader",
+        "build-dotnet"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "build-dotnet",
+      "type": "shell",
+      "command": "dotnet build -o ../../../Plugins/Compiled/OperatorPack"
+    },
+    {
+      "label": "stop-loader",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "$loaders = Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"Loader.exe\" }; foreach ($loader in $loaders) { $p = Get-Process -Id $loader.ProcessId -ErrorAction SilentlyContinue; if ($null -eq $p) { continue }; $exeName = if ($null -ne $loader.ExecutablePath) { Split-Path -Path $loader.ExecutablePath -Leaf } else { \"Loader.exe\" }; Write-Host \"Stopping Loader PID $($p.Id) ($exeName)\"; if ($p.MainWindowHandle -ne 0) { [void]$p.CloseMainWindow(); if ($p.WaitForExit(5000)) { Write-Host \"Closed gracefully.\"; continue } }; Stop-Process -Id $p.Id -Force; Write-Host \"Force killed.\" }"
+      ],
+      "presentation": {
+        "echo": false,
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "start-loader",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Start-Process -FilePath \"${env:OneDrive}\\tools\\PoE-H\\Loader.exe\" -WorkingDirectory \"${env:OneDrive}\\tools\\PoE-H\""
+      ],
+      "presentation": {
+        "echo": false,
+        "reveal": "silent"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Build OperatorPack",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "restart-loader-build-dotnet",
+      "program": "enter your program dll path here",
+      "args": []
+    }
+  ]
+}

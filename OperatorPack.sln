@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OperatorPack", "OperatorPack.csproj", "{A8C46512-FEAD-4AB7-630D-F3F7998FEFDB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A8C46512-FEAD-4AB7-630D-F3F7998FEFDB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8C46512-FEAD-4AB7-630D-F3F7998FEFDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8C46512-FEAD-4AB7-630D-F3F7998FEFDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8C46512-FEAD-4AB7-630D-F3F7998FEFDB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5EBC6BC9-C4CF-4F65-A946-797D497E7FB3}
+	EndGlobalSection
+EndGlobal
